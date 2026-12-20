@@ -1,0 +1,83 @@
+# FORMALIZATION.md: Lean 4 formalization of "Ptolemaic and CAT(0) Metric Relaxations of Clique-Decomposed Graphs: Aspect-Ratio Thresholds, Sharp Phase Transition, Uniform Stability, and Johnson Graphs"
+
+This file is the inventory of the Lean 4 formalization accompanying the paper above (Tejasvi Singh Tomar, 2026;
+Zenodo 10.5281/zenodo.25464870, concept 10.5281/zenodo.25464869; aiXiv 2612.07842). Line numbers below refer to
+the paper's `main.tex`. The Lean project is the folder `lean/`; paths below are relative to `lean/`.
+
+## 1. Summary
+- **Formalized:** twenty-five Lean theorems covering sixteen numbered results of the paper, in full or in the
+  parts listed in the table of §2 — Lemma 1.1 (without the real-tree and hyperbolic entries),
+  the CAT(0) ⇒ Ptolemaic theorem [FLS07] used in Lemma 1.1, Theorem 2.2 (the Ptolemaic consequence of part (1), and
+  parts (2), (3)), Theorem 3.1 (all three parts, including the computer-assisted part (3)), Lemma 3.2, Theorem 3.3,
+  Theorem 4.2 (part (1); the equivalence of (i), (v), (vi) in part (2)), Theorem 4.3, Theorem 4.6 ((1) ⇒ (3) ⇒ (2)),
+  Theorem 5.1 (both parts), Lemma 5.3, Lemma 6.2 (the `κ_P` and `κ_m` values), Theorem 6.5 (parts (1), (3), and the
+  `L`, `κ_P`, `κ_m` parts of (2)), Theorem 6.6 (the `L`, `κ_P`, `κ_m` parts), Proposition 6.7 (the `MAXCUT`, `L`,
+  `κ_P`, `κ_m` values), Lemma 6.8, and Corollary 6.13 (the `L`, `κ_P`, `κ_m` parts).
+- **Not formalized:** see §4.
+- **Axioms.** Every theorem depends only on `propext`, `Classical.choice`, and `Quot.sound`
+  (`audit/AxiomsPtolCAT0.lean`). There is no `sorry`, no `axiom`, and no `native_decide`.
+- **No extra axiom and no named premise.** Every theorem is a self-contained proof from Mathlib; no result takes an
+  external theorem as a hypothesis. In particular the CAT(0) ⇒ Ptolemaic theorem [FLS07] is proved (from the CN
+  inequality, by comparison along geodesics and Ptolemy's inequality in the plane), and an integer rescaling of
+  the exact rational certificate `c6_sos_cert.json` of Theorem 3.1(3) is checked by the Lean kernel (§3).
+
+## 2. Theorem table
+Definitions and statements `stmt_*` live in `PtolCAT0/Spec.lean`, …, `PtolCAT0/Spec7.lean`, with no proofs. The
+theorems are proved as `PtolCAT0.X : stmt_X`; `PtolCAT0/Main.lean` assembles those combining several files.
+
+| Paper item | main.tex | Lean statement | Lean theorem | Files |
+|---|---|---|---|---|
+| Lemma 1.1 (without `κ_tree`, `κ_ℍ`) | l.85 | `stmt_lem_hierarchy_core`, `stmt_lem_hierarchy_cat` | `lem_hierarchy_core`, `lem_hierarchy_cat` | `Capacity`, `NegType`, `Tripod`, `TripodL`, `SDPBound`, `Hierarchy`, `HierCat` |
+| CAT(0) spaces are Ptolemaic [FLS07] (used in Lemma 1.1) | l.94 | `stmt_cat0_ptolemaic` | `cat0_ptolemaic` | `CatComparison`, `CatPtol` |
+| Theorem 2.2(1), the Ptolemaic consequence | l.158 | `stmt_thm_sqrt2_ptol` | `thm_sqrt2_ptol` | `Sqrt2Ptol` |
+| Theorem 2.2(2) | l.163 | `stmt_thm_sqrt2_sharp`, `stmt_thm_sqrt2_sharp_cat` | `thm_sqrt2_sharp`, `thm_sqrt2_sharp_cat` | `Sqrt2`, `Main` |
+| Theorem 2.2(3) | l.164 | `stmt_thm_sqrt2_contrast` | `thm_sqrt2_contrast` | `Schoenberg`, `Contrast` |
+| Theorem 3.1 (1)–(3) | l.208 | `stmt_thm_sixpt` | `thm_sixpt` | `SixPtA` ((1), (2)), `SixPtB*` ((3)), `Main` |
+| Lemma 3.2 | l.336 | `stmt_lem_ks_kkt` | `lem_ks_kkt` | `CapQuad`, `KKT` |
+| Theorem 3.3 | l.360 | `stmt_thm_diam1` | `thm_diam1` | `Diam1` |
+| Theorem 4.2(1) | l.408 | `stmt_thm_sntks_1` | `thm_sntks_1` | `SntKs1` |
+| Theorem 4.2(2), (i) ⇔ (v) ⇔ (vi) | l.408 | `stmt_thm_sntks_L` | `thm_sntks_L` | `SntKsOmega`, `SntKsReal`, `SntKsL` |
+| Theorem 4.3 | l.442 | `stmt_thm_s4_conv` (and `stmt_thm_s4_conv_P`) | `thm_s4_conv` (and `thm_s4_conv_P`) | `S4Cut`, `S4Max`, `S4Conv`, `Main` |
+| Theorem 4.6, (1) ⇒ (3) ⇒ (2) | l.509 | `stmt_thm_dichotomy_small` | `thm_dichotomy_small` | `DichoGen`, `Dicho2`, `Dicho3`, `Dichotomy`, `Main` |
+| Theorem 5.1 | l.541 | `stmt_thm_bowtie` | `thm_bowtie` | `BowtieSix`, `BowtieReal`, `Bowtie`, `Main` |
+| Lemma 5.3 | l.632 | `stmt_lem_deg2` | `lem_deg2` | `Petersen`, `Pairing`, `Deg2` |
+| Lemma 6.2 (`κ_P`, `κ_m`) | l.780 | `stmt_lem_kjnk_kkt_P` | `lem_kjnk_kkt_P` | `KJnKAbs`, `KJnKComb`, `KJnK` |
+| Theorem 6.5(1), (3) | l.844 | `stmt_thm_divisibility_1`, `stmt_thm_divisibility_3` | `thm_divisibility_1`, `thm_divisibility_3` | `Divisibility` |
+| Theorem 6.5(2) (`L`, `κ_P`, `κ_m`) | l.848 | `stmt_thm_divisibility_2_LP` | `thm_divisibility_2_LP` | `JohnsonMain` |
+| Theorem 6.6 (`L`, `κ_P`, `κ_m`) | l.867 | `stmt_thm_twoprime_LP` | `thm_twoprime_LP` | `JohnsonMain` |
+| Proposition 6.7 (`MAXCUT`, `L`, `κ_P`, `κ_m`) | l.888 | `stmt_prop_j104_j114` | `prop_j104_j114` | `J104` |
+| Lemma 6.8 | l.902 | `stmt_lem_oddeven` | `lem_oddeven` | `OddEven` |
+| Corollary 6.13 (`L`, `κ_P`, `κ_m`) | l.1041 | `stmt_cor_j94_LP` | `cor_j94_LP` | `Main` |
+
+## 3. How the certificate of Theorem 3.1(3) is checked
+`PtolCAT0/SixPtBCertData.lean` holds integer data derived from the paper's certificate `c6_sos_cert.json`: the
+`G_12`-symmetric `45 × 45` Gram matrix expanded from its orbit representatives, and the 17-term Handelman
+multipliers, rescaled by a common integer factor `certN`. `PtolCAT0/SixPtBCheck.lean` checks, in the
+Lean kernel and over `ℤ`:
+- the polynomial identity `certN · Ψ₈ = m₂ᵀ (G₀ + Σ_t c_t u_t v_tᵀ) m₂`, both sides normalized as integer
+  polynomials and compared by `rfl` (each Handelman product of the case is rewritten as a product of four of the
+  21 cone forms, leaving 65 distinct terms);
+- `yᵀ G₀ y ≥ 0` for all `y` (all that the proof needs), by fraction-free (Bareiss) elimination with a divisibility
+  check at every step and all 45 pivots positive;
+- positivity of the weights `c_t`.
+Soundness lemmas transfer the integer identity to the real evaluation used in `SixPtBCase34.lean`, on which
+`SixPtBGlobal.lean` and `SixPtBFinal.lean` build. The two kernel checks raise `maxRecDepth` and `maxHeartbeats`
+locally (`set_option … in` on exactly those two declarations); nothing else changes an option affecting what is
+checked.
+
+The finite profile checks of Proposition 6.7 (`J104.lean`: all `3`-subsets of `ℤ₁₀` and `𝔽₁₁`, with the colourings
+encoded as bitmask tables) are proved by `decide` and re-checked by the Lean kernel.
+
+## 4. Not formalized
+- Proposition 2.1 and the isometric CAT(0) embedding of Theorem 2.2(1) (CAT(0) cubical complexes via Gromov's link
+  condition).
+- The real-tree and hyperbolic entries `κ_tree`, `κ_ℍ` of Lemma 1.1; Lemma 4.1; items (ii)–(iv) of Theorem 4.2(2).
+- In Theorem 3.1, the asymptotic remarks of part (2) (the ratio `1/2` with its sharpness family and the ratio `1`
+  when `c₃ = Ω(S_AB)`), the remark on the endpoints of the equality family, and the consequence `P_min = 0` when
+  `S_AA = S_BB = S_AB/2`.
+- Lemma 4.4, Proposition 4.5, and the implication (2) ⇒ (1) of Theorem 4.6.
+- Theorem 5.2, Theorem 5.4, Theorem 5.5.
+- Theorem 6.1, the `κ` (CAT(0)) value of Lemma 6.2, Theorem 6.3, Proposition 6.4, the `κ_tree`, `κ_Hilb`, `κ_ℍ`,
+  `κ`, `κ_{CAT,neg}`, `SDP` parts of Theorem 6.5(2) and Theorem 6.6, the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ`, `SDP`
+  values of Proposition 6.7, Theorem 6.9, Lemma 6.10, Theorem 6.11, Remark 6.12, the `κ_tree`, `κ_Hilb`, `κ_ℍ`,
+  `κ`, `κ_{P,neg}`, `SDP` parts of Corollary 6.13, and Section 7.
