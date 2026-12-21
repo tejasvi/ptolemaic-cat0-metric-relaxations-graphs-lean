@@ -1,6 +1,6 @@
-b4e8c32c2ec25d32f6833213a442ad32ddc9f839f020b29fb818fd4b6c594595  ./FORMALIZATION.md
+79c758b44968f3bb516b2d20fbc914473763aacc2ae5849d746c74c2041ce436  ./FORMALIZATION.md
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
-5fe2b7a54ca63d6cea560e7ab217baf9b9ef1c89c2aabed08cfa281ca8f0b288  ./README.md
+920c964fb969b6098be8a562187c881f57ebf1f77c8cd11a5ae9b1421c9fb832  ./README.md
 05eb05db5053d6a96d8ab06038026805d83afa360162b8396fb8aee68439a8b2  ./lean/PtolCAT0.lean
 cba8445356276582d4fd6d040b1a31245413bfa851714ddbb686215d82687250  ./lean/PtolCAT0/AllJnK.lean
 af7a23f90e9b57d36084bbe6d90f00f92900a26ced2aa28403cadfec7aa71e46  ./lean/PtolCAT0/Apx.lean
@@ -43,7 +43,7 @@ cff7061395eccef2efb1d9c7f4f9eb790f2ea0e1c229efdb6c48ec365053588d  ./lean/PtolCAT
 ec0ebe95005924f431fdefb290951cbded378a349745cb913fe07eada2fe0d4c  ./lean/PtolCAT0/KJnKAbs.lean
 5927271a1de5cda651ebace7ab51ab64015a1e83796ceee2f9431558f144a060  ./lean/PtolCAT0/KJnKComb.lean
 817508f63455a5acb3f22243c4f9df0de8513908e955dea71c0dafc2731fbeb3  ./lean/PtolCAT0/KKT.lean
-b9555639c3a7de767131b3f7c142c611acaabee1a67a85f3798068a2fa2a33c2  ./lean/PtolCAT0/Main.lean
+f2009ec969f594e9b33c438c74ff632f57906ff06f4a30d351021584c08708d3  ./lean/PtolCAT0/Main.lean
 cf231124692305bfcdfe3bcc3eebea81efd7c781ce3d6388aeaad3f3273a303e  ./lean/PtolCAT0/NegType.lean
 b9f7c3a7b2a5be5e2dd93aee845473b9c5a6dcc86cde95412f73059caa4ecd18  ./lean/PtolCAT0/OddEven.lean
 0ab8b9d407c98435216f82e29d3223acd5fa7bb8b325d0b492055fb3f4e48446  ./lean/PtolCAT0/Pairing.lean
@@ -66,14 +66,19 @@ eb87e1f8c21f22fa9e22e0afb9f837393b3a6dacf7d7d6afa18fd91e43b7424c  ./lean/PtolCAT
 1dbe498832625b7f5eeedb8600369d6339f66a84101081fa1a8c2897e8e23281  ./lean/PtolCAT0/SixPtBFinal.lean
 c39cf29322ab8fbbbf32da688ed327a1dfaffe15b2d3e5d43ce52ce2aebbd3ad  ./lean/PtolCAT0/SixPtBGlobal.lean
 f6c3f0ff3f9f9ec7a425832d30af993f05b1113f47446de1f4e12c6f9366b26d  ./lean/PtolCAT0/SixPtBPoly.lean
+233460f534e101621e7840afdaa078c839adc009608cb083e73a005df1821134  ./lean/PtolCAT0/SixPtHalf.lean
+dffa4ab070a5145509e58549537a2b70b43ac8a52551124cc00f41d3de1cb876  ./lean/PtolCAT0/SixPtR.lean
+055d366f6379ddfca195dfde96f737c4cc7b3078c9e3244b84d74e4aef5be952  ./lean/PtolCAT0/SixPtRot.lean
 4e0a573fda9acc30d4edc225ad25ae8c3d58898f771339926bf045e3b1806cee  ./lean/PtolCAT0/SntKs1.lean
 8626587e661cc4d23de82f715c463372ebee50bf5e952b0dd9d1f06bbef79408  ./lean/PtolCAT0/SntKsL.lean
 2384af22f50418fa373d10ff3d795bc3aac52f72e753c17ca753b400c6e80be9  ./lean/PtolCAT0/SntKsOmega.lean
 b4de433ed56ca6a855490de4593918fe574eb40752b887c2b41a61f9f8d73e7a  ./lean/PtolCAT0/SntKsReal.lean
-d0c4b30df9158756dfce388befac22777bb47ff0be4ecd66c739816428d4e58e  ./lean/PtolCAT0/Spec.lean
+05241994e260c0d5593200e1dd47672bd70c90e010b38ab9348fc89a0b81a88d  ./lean/PtolCAT0/Spec.lean
 e9f408bb95d6292d70bf766f4f0fc966d32baaeee4570d69ce7d10e9d47f4843  ./lean/PtolCAT0/Spec10.lean
 76291c734c841cf18ff796b3749aef51fddebcf870ffc6d9fac98fc45cfecd80  ./lean/PtolCAT0/Spec11.lean
 a372b0a1a4043bd30e84f2554a4ab4c8b78531b1b2d525b7382133177d4dc46d  ./lean/PtolCAT0/Spec12.lean
+00842f64701564fbdd2e948562365719a1606a4ce99dbf35ca1b5adda6ffd881  ./lean/PtolCAT0/Spec13.lean
+72f89dae37f7c1c0f6dc920008242b9d33f4245c07a117fe1e5db9b3b339ea28  ./lean/PtolCAT0/Spec14.lean
 2762a533d3715d602574631ecae4f6bddf6ec89f591a5b15db02d555fb4abfce  ./lean/PtolCAT0/Spec2.lean
 4afcca8607bcab015eb5ae6b2973ec883dd62142cf8ea15ba4aadc17a4118189  ./lean/PtolCAT0/Spec3.lean
 6b877e4a9f5039fe8627ad3fae1b43d1f402aa509ac4b2da850bcf6b65c75957  ./lean/PtolCAT0/Spec4.lean
@@ -91,7 +96,7 @@ a577ba36dc0879ed7c348f978d43b4ac1c8d82d8faae444b031ae068624e3288  ./lean/PtolCAT
 36a832e49a35e60aa50ee09b9e2680b8a3e4e5f13509fec042ee2b0948cfc83c  ./lean/PtolCAT0/X5Graph.lean
 fe99648857ecd870b1f181a4456aaeaa56eeabdd53d676caa143b64d4b3b03bc  ./lean/PtolCAT0/X5Kappa.lean
 4fcaccfd40676bdc3961614e3f27156d6153fffbb9cb3b9a08618dc07576ee56  ./lean/PtolCAT0/X5Main.lean
-f8fc0a10ba9534897acfb2f30b774d0bf0b0829dc620bbb1f0380a02e5261f6d  ./lean/audit/AxiomsPtolCAT0.lean
+28134f3e5589aa051f54552e62ffe5c833eaf7d8ea9b34d0dd1db3165a38cfe2  ./lean/audit/AxiomsPtolCAT0.lean
 38bc87e70bffcf0bb33402ff588ccdc657d8c36218651d8075361f468dc14725  ./lean/lake-manifest.json
 ac739794e5253b971b0b35173438525fb20e898ad96eea401ebf37107fc67688  ./lean/lakefile.toml
 ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  ./lean/lean-toolchain

@@ -39,6 +39,11 @@ import PtolCAT0
 #print axioms PtolCAT0.thm_jn3_eight
 #print axioms PtolCAT0.thm_all_jnk_P
 #print axioms PtolCAT0.lem_girth4_P
+#print axioms PtolCAT0.thm_sixpt_half
+#print axioms PtolCAT0.thm_sixpt_c3
+#print axioms PtolCAT0.thm_sixpt_endpoints
+#print axioms PtolCAT0.thm_sixpt_pmin0
+#print axioms PtolCAT0.thm_sixpt_rot
 
 example : PtolCAT0.stmt_lem_hierarchy_core := PtolCAT0.lem_hierarchy_core
 example : PtolCAT0.stmt_lem_hierarchy_cat := PtolCAT0.lem_hierarchy_cat
@@ -75,3 +80,8 @@ example : PtolCAT0.stmt_thm_jn3_main := PtolCAT0.thm_jn3_main
 example : PtolCAT0.stmt_thm_jn3_eight := PtolCAT0.thm_jn3_eight
 example : PtolCAT0.stmt_thm_all_jnk_P := PtolCAT0.thm_all_jnk_P
 example : PtolCAT0.stmt_lem_girth4_P := PtolCAT0.lem_girth4_P
+example : PtolCAT0.stmt_thm_sixpt_half := PtolCAT0.thm_sixpt_half
+example : PtolCAT0.stmt_thm_sixpt_c3 := PtolCAT0.thm_sixpt_c3
+example : PtolCAT0.stmt_thm_sixpt_endpoints := PtolCAT0.thm_sixpt_endpoints
+example : PtolCAT0.stmt_thm_sixpt_pmin0 := PtolCAT0.thm_sixpt_pmin0
+example : PtolCAT0.stmt_thm_sixpt_rot := PtolCAT0.thm_sixpt_rot

@@ -4,7 +4,7 @@
 
 This folder contains a Lean 4 formalization of twenty-two numbered results of the paper above (Tejasvi Singh Tomar,
 2026; Zenodo 10.5281/zenodo.25464870, concept 10.5281/zenodo.25464869; aiXiv 2612.07842), in full or in the parts
-listed below, together with the theorem that CAT(0) spaces are Ptolemaic [FLS07] used in Lemma 1.1 (thirty-five
+listed below, together with the theorem that CAT(0) spaces are Ptolemaic [FLS07] used in Lemma 1.1 (forty
 Lean theorems in total). Every proof uses **no extra axiom**, no `sorry`, no `axiom`, and no `native_decide` — depending
 only on `propext`, `Classical.choice`, and `Quot.sound` — and no theorem takes an external named premise. An integer
 rescaling of the exact rational certificate of Theorem 3.1(3) (`c6_sos_cert.json` of the paper package) is checked
@@ -19,7 +19,10 @@ by the Lean kernel. The formalized results are:
   `√(1 + 2/(n−2))` and negative-type threshold `n/(n−2)` for even `n`);
 - **Section 3:** Theorem 3.1 (six-point Ptolemaic stability, all three parts: the bound with constant `3 − 2√2` and
   its equality case, the rational and `c₂` bounds, and the computer-assisted bound
-  `2√(S_AA S_BB) ≤ S_AB − (3 − 2√2) P_min` with its equality characterization and the division-free bounds),
+  `2√(S_AA S_BB) ≤ S_AB − (3 − 2√2) P_min` with its equality characterization and the division-free bounds; and its
+  remarks: the family showing that the ratio `1/2` is sharp, an explicit form of the bound when `c₃ = Ω(S_AB)` and
+  its sharpness on a rotated planar equilateral triangle, the endpoints of the equality family, and `P_min = 0` when
+  `S_AA = S_BB = S_AB/2`),
   Lemma 3.2 (single-clique KKT bounds), Theorem 3.3 (diameter-1 collapse to MAXCUT);
 - **Section 4:** Theorem 4.2(1) (constant profiles for maps into spaces of strict negative type), Theorem 4.2(2) (the
   equivalence of (i), (v), (vi): `L(G) = s²t/4` iff some map gives every clique the same profile with entries at most
@@ -54,8 +57,8 @@ other omitted invariants, and Section 7. The full inventory is **`FORMALIZATION.
 
 ## Layout
 - `lean/PtolCAT0/Spec.lean`, `Spec2.lean`, `Spec3.lean`, `Spec4.lean`, `Spec5.lean`, `Spec6.lean`, `Spec7.lean`,
-  `Spec8.lean`, `Spec9.lean`, `Spec10.lean`, `Spec11.lean`, `Spec12.lean`: definitions and the statements `stmt_*` (no
-  proofs).
+  `Spec8.lean`, `Spec9.lean`, `Spec10.lean`, `Spec11.lean`, `Spec12.lean`, `Spec13.lean`, `Spec14.lean`: definitions
+  and the statements `stmt_*` (no proofs).
 - `lean/PtolCAT0/Capacity.lean`, `CapQuad.lean`, `NegType.lean`, `Tripod.lean`, `TripodL.lean`, `SDPBound.lean`,
   `Hierarchy.lean`, `CatComparison.lean`, `CatPtol.lean`, `HierCat.lean`: Section 1 (Lemma 1.1, CAT(0) ⇒ Ptolemaic).
 - `lean/PtolCAT0/Sqrt2Ptol.lean`, `Sqrt2.lean`, `Schoenberg.lean`, `Contrast.lean`: Section 2 (Theorem 2.2).
@@ -74,8 +77,9 @@ other omitted invariants, and Section 7. The full inventory is **`FORMALIZATION.
   `JN3Small.lean`, `Jn3Asm.lean`, `Jn3Case1.lean`, `Jn3Case2.lean`, `JN3Gap.lean`, `JN3Iso.lean`, `JN3Cyclic.lean`,
   `Jn3.lean`, `Jn3Main.lean`, `JN3Eight.lean`: Theorem 6.9. `AllJnK.lean`: Theorem 6.3. `TwoDist.lean`,
   `Girth4.lean`: Lemma 4.4.
-- `lean/PtolCAT0/Main.lean` (imported by root `lean/PtolCAT0.lean`): assembles all thirty-five theorems.
-- `lean/audit/AxiomsPtolCAT0.lean`: `#print axioms` and identity `example` checks for all thirty-five theorems.
+- `lean/PtolCAT0/SixPtR.lean`, `SixPtHalf.lean`, `SixPtRot.lean`: the remarks of Theorem 3.1.
+- `lean/PtolCAT0/Main.lean` (imported by root `lean/PtolCAT0.lean`): assembles all forty theorems.
+- `lean/audit/AxiomsPtolCAT0.lean`: `#print axioms` and identity `example` checks for all forty theorems.
 
 ## Build and verify
 - Toolchain: Lean 4 v4.35.0 and Mathlib v4.35.0 (`lean/lean-toolchain`, `lean/lake-manifest.json`).

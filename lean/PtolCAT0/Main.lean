@@ -28,6 +28,9 @@ import PtolCAT0.AllJnK
 import PtolCAT0.Girth4
 import PtolCAT0.ApxMain
 import PtolCAT0.X5Main
+import PtolCAT0.SixPtR
+import PtolCAT0.SixPtHalf
+import PtolCAT0.SixPtRot
 
 /-!
 # Assembly of the formalized results
@@ -81,5 +84,21 @@ theorem cor_j94_LP : stmt_cor_j94_LP := by
 
 /-- **Theorem 5.5(1)** (`thm:apx`). -/
 theorem thm_apx_1 : stmt_thm_apx_1 := thm_apx_1_of_bowtie thm_bowtie
+
+/-- **Theorem 3.1(2)**, sharpness of the ratio `1/2` on `halfFamily ε`, `ε ∈ (0, 1/2]`. -/
+theorem thm_sixpt_half : stmt_thm_sixpt_half := fun ε h0 h1 =>
+  ⟨SixPtR.half_pseudo h0 h1, SixPtR.half_ptolemaic ε h0 h1, SixPtR.half_values h0 h1⟩
+
+/-- **Theorem 3.1(2)**, the explicit bound when `c₃ = Ω(S_AB)`. -/
+theorem thm_sixpt_c3 : stmt_thm_sixpt_c3 := SixPtR.c3_of_sixpt thm_sixpt
+
+/-- **Theorem 3.1(3)**, the endpoints of the equality family. -/
+theorem thm_sixpt_endpoints : stmt_thm_sixpt_endpoints := SixPtR.endpoints_holds
+
+/-- **Theorem 3.1(3)**, `P_min = 0` when `S_AA = S_BB = S_AB/2`. -/
+theorem thm_sixpt_pmin0 : stmt_thm_sixpt_pmin0 := SixPtR.pmin0_of_sixpt thm_sixpt
+
+/-- **Theorem 3.1(2)**, the `c₃ = Ω(S_AB)` bound is sharp in the limit on a rotated planar equilateral triangle. -/
+theorem thm_sixpt_rot : stmt_thm_sixpt_rot := SixPtRot.sixpt_rot
 
 end PtolCAT0
