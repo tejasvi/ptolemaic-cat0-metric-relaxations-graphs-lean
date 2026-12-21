@@ -19,6 +19,8 @@ import PtolCAT0
 #print axioms PtolCAT0.thm_s4_conv_P
 #print axioms PtolCAT0.thm_s4_conv
 #print axioms PtolCAT0.thm_dichotomy_small
+#print axioms PtolCAT0.prop_counterex5_P
+#print axioms PtolCAT0.thm_dichotomy_fail56
 #print axioms PtolCAT0.thm_bowtie
 #print axioms PtolCAT0.thm_apx_1
 #print axioms PtolCAT0.lem_deg2
@@ -53,6 +55,8 @@ example : PtolCAT0.stmt_thm_sntks_L := PtolCAT0.thm_sntks_L
 example : PtolCAT0.stmt_thm_s4_conv_P := PtolCAT0.thm_s4_conv_P
 example : PtolCAT0.stmt_thm_s4_conv := PtolCAT0.thm_s4_conv
 example : PtolCAT0.stmt_thm_dichotomy_small := PtolCAT0.thm_dichotomy_small
+example : PtolCAT0.stmt_prop_counterex5_P := PtolCAT0.prop_counterex5_P
+example : PtolCAT0.stmt_thm_dichotomy_fail56 := PtolCAT0.thm_dichotomy_fail56
 example : PtolCAT0.stmt_thm_bowtie := PtolCAT0.thm_bowtie
 example : PtolCAT0.stmt_thm_apx_1 := PtolCAT0.thm_apx_1
 example : PtolCAT0.stmt_lem_deg2 := PtolCAT0.lem_deg2

@@ -2,9 +2,9 @@
 
 **License:** Apache-2.0 (see `LICENSE`).
 
-This folder contains a Lean 4 formalization of twenty-one numbered results of the paper above (Tejasvi Singh Tomar,
+This folder contains a Lean 4 formalization of twenty-two numbered results of the paper above (Tejasvi Singh Tomar,
 2026; Zenodo 10.5281/zenodo.25464870, concept 10.5281/zenodo.25464869; aiXiv 2612.07842), in full or in the parts
-listed below, together with the theorem that CAT(0) spaces are Ptolemaic [FLS07] used in Lemma 1.1 (thirty-three
+listed below, together with the theorem that CAT(0) spaces are Ptolemaic [FLS07] used in Lemma 1.1 (thirty-five
 Lean theorems in total). Every proof uses **no extra axiom**, no `sorry`, no `axiom`, and no `native_decide` — depending
 only on `propext`, `Classical.choice`, and `Quot.sound` — and no theorem takes an external named premise. An integer
 rescaling of the exact rational certificate of Theorem 3.1(3) (`c6_sos_cert.json` of the paper package) is checked
@@ -24,9 +24,11 @@ by the Lean kernel. The formalized results are:
 - **Section 4:** Theorem 4.2(1) (constant profiles for maps into spaces of strict negative type), Theorem 4.2(2) (the
   equivalence of (i), (v), (vi): `L(G) = s²t/4` iff some map gives every clique the same profile with entries at most
   `⌊s/2⌋`), Theorem 4.3 (a `(2,2)`-bipartition exists iff `MAXCUT = 4t` iff `L = 4t` iff `κ = 4t` iff `κ_P = 4t`),
-  Lemma 4.4 (for a linear `s`-uniform hypergraph of girth `≥ 4`, `s ≥ 7`, without isolated vertices,
-  `κ_P = κ_m = (s²/4) t` on its clique expansion), Theorem 4.6 (for `s ∈ {2, 3, 4}`, `κ_P = s²t/4` or `κ = s²t/4`
-  implies `L = s²t/4`);
+  Lemma 4.4 (for a linear `s`-uniform hypergraph of girth `≥ 4`, `s ≥ 7`, without isolated vertices, `κ_P = κ_m =
+  (s²/4) t` on its clique expansion), Proposition 4.5(1) (an explicit connected triangle-free `5`-regular graph `X_5`
+  on `76` vertices with `L(Λ(X_5)) < 475 = κ_P(Λ(X_5)) = κ_m(Λ(X_5))`), Theorem 4.6 (for `s ∈ {2, 3, 4}`, `κ_P =
+  s²t/4` or `κ = s²t/4` implies `L = s²t/4`; for `s ∈ {5, 6}` a connected `K_s`-decomposed graph with `κ_P = s²t/4 >
+  L`, so that (3) fails);
 - **Section 5:** Theorem 5.1 (`K_4`-bowtie stability, both parts), Lemma 5.3 (degree-≤2 linear 4-uniform hypergraphs
   are `(2,2)`-bipartitionable), Theorem 5.5(1) (anchored linear defect bound: if `G` contains `m ≥ 1` pairwise
   clique-disjoint copies of the negation/anchor gadget `A_0`, then `4t − κ_P(G) ≥ min(β_4(G)/25, m/14400)`);
@@ -45,22 +47,24 @@ by the Lean kernel. The formalized results are:
 
 Not formalized are, in particular, Proposition 2.1 and the CAT(0) embedding of Theorem 2.2(1) (cubical complexes),
 Lemma 4.1 and the real-tree, Hilbert and hyperbolic items of Theorem 4.2(2), the CAT(0) value in Lemma 4.4,
-Proposition 4.5, the implication (2) ⇒ (1) of Theorem 4.6, Theorems 5.2, 5.4, 6.11, Theorem 5.5(2) (APX-hardness),
-the "only if" direction of Theorem 6.3, Proposition 6.4, Lemma 6.10, the CAT(0) parts of the Section 6 results and
-their other omitted invariants, and Section 7. The full inventory is **`FORMALIZATION.md`**.
+Proposition 4.5(2) and the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ` values in 4.5(1), the implication (2) ⇒ (1) of Theorem 4.6
+(which needs the `κ` values) and (3) ⇒ (1) for `s ≥ 7`, Theorems 5.2, 5.4, 6.11, Theorem 5.5(2) (APX-hardness), the
+"only if" direction of Theorem 6.3, Proposition 6.4, Lemma 6.10, the CAT(0) parts of the Section 6 results and their
+other omitted invariants, and Section 7. The full inventory is **`FORMALIZATION.md`**.
 
 ## Layout
 - `lean/PtolCAT0/Spec.lean`, `Spec2.lean`, `Spec3.lean`, `Spec4.lean`, `Spec5.lean`, `Spec6.lean`, `Spec7.lean`,
-  `Spec8.lean`, `Spec9.lean`, `Spec10.lean`, `Spec11.lean`: definitions and the statements `stmt_*` (no proofs).
+  `Spec8.lean`, `Spec9.lean`, `Spec10.lean`, `Spec11.lean`, `Spec12.lean`: definitions and the statements `stmt_*` (no
+  proofs).
 - `lean/PtolCAT0/Capacity.lean`, `CapQuad.lean`, `NegType.lean`, `Tripod.lean`, `TripodL.lean`, `SDPBound.lean`,
   `Hierarchy.lean`, `CatComparison.lean`, `CatPtol.lean`, `HierCat.lean`: Section 1 (Lemma 1.1, CAT(0) ⇒ Ptolemaic).
 - `lean/PtolCAT0/Sqrt2Ptol.lean`, `Sqrt2.lean`, `Schoenberg.lean`, `Contrast.lean`: Section 2 (Theorem 2.2).
 - `lean/PtolCAT0/SixPtA.lean` (Theorem 3.1(1),(2)); `SixPtBPoly.lean`, `SixPtBCertData.lean`, `SixPtBCheck.lean`,
   `SixPtBCert.lean`, `SixPtBCfg.lean`, `SixPtBCase34.lean`, `SixPtBGlobal.lean`, `SixPtBFinal.lean`
   (Theorem 3.1(3) and its certificate); `KKT.lean` (Lemma 3.2); `Diam1.lean` (Theorem 3.3).
-- `lean/PtolCAT0/SntKs1.lean`, `SntKsOmega.lean`, `SntKsReal.lean`, `SntKsL.lean`: Theorem 4.2.
-  `S4Cut.lean`, `S4Max.lean`, `S4Conv.lean`: Theorem 4.3. `DichoGen.lean`, `Dicho2.lean`, `Dicho3.lean`,
-  `Dichotomy.lean`: Theorem 4.6.
+- `lean/PtolCAT0/SntKs1.lean`, `SntKsOmega.lean`, `SntKsReal.lean`, `SntKsL.lean`: Theorem 4.2. `S4Cut.lean`,
+  `S4Max.lean`, `S4Conv.lean`: Theorem 4.3. `DichoGen.lean`, `Dicho2.lean`, `Dicho3.lean`, `Dichotomy.lean`,
+  `Dicho56.lean`: Theorem 4.6. `X5Graph.lean`, `X5.lean`, `X5Kappa.lean`, `X5Main.lean`: Proposition 4.5(1).
 - `lean/PtolCAT0/BowtieSix.lean`, `BowtieReal.lean`, `Bowtie.lean`: Theorem 5.1. `Petersen.lean`, `Pairing.lean`,
   `Deg2.lean`: Lemma 5.3. `ApxGadget.lean`, `ApxStep1.lean`, `ApxStep2.lean`, `Apx.lean`, `ApxMain.lean`: Theorem
   5.5(1).
@@ -70,8 +74,8 @@ their other omitted invariants, and Section 7. The full inventory is **`FORMALIZ
   `JN3Small.lean`, `Jn3Asm.lean`, `Jn3Case1.lean`, `Jn3Case2.lean`, `JN3Gap.lean`, `JN3Iso.lean`, `JN3Cyclic.lean`,
   `Jn3.lean`, `Jn3Main.lean`, `JN3Eight.lean`: Theorem 6.9. `AllJnK.lean`: Theorem 6.3. `TwoDist.lean`,
   `Girth4.lean`: Lemma 4.4.
-- `lean/PtolCAT0/Main.lean` (imported by root `lean/PtolCAT0.lean`): assembles all thirty-three theorems.
-- `lean/audit/AxiomsPtolCAT0.lean`: `#print axioms` and identity `example` checks for all thirty-three theorems.
+- `lean/PtolCAT0/Main.lean` (imported by root `lean/PtolCAT0.lean`): assembles all thirty-five theorems.
+- `lean/audit/AxiomsPtolCAT0.lean`: `#print axioms` and identity `example` checks for all thirty-five theorems.
 
 ## Build and verify
 - Toolchain: Lean 4 v4.35.0 and Mathlib v4.35.0 (`lean/lean-toolchain`, `lean/lake-manifest.json`).

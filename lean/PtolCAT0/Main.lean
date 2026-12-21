@@ -27,6 +27,7 @@ import PtolCAT0.Jn3Main
 import PtolCAT0.AllJnK
 import PtolCAT0.Girth4
 import PtolCAT0.ApxMain
+import PtolCAT0.X5Main
 
 /-!
 # Assembly of the formalized results
