@@ -5,12 +5,13 @@ Zenodo 10.5281/zenodo.25464870, concept 10.5281/zenodo.25464869; aiXiv 2612.0784
 the paper's `main.tex`. The Lean project is the folder `lean/`; paths below are relative to `lean/`.
 
 ## 1. Summary
-- **Formalized:** twenty-five Lean theorems covering sixteen numbered results of the paper, in full or in the
+- **Formalized:** twenty-seven Lean theorems covering seventeen numbered results of the paper, in full or in the
   parts listed in the table of §2 — Lemma 1.1 (without the real-tree and hyperbolic entries),
   the CAT(0) ⇒ Ptolemaic theorem [FLS07] used in Lemma 1.1, Theorem 2.2 (the Ptolemaic consequence of part (1), and
   parts (2), (3)), Theorem 3.1 (all three parts, including the computer-assisted part (3)), Lemma 3.2, Theorem 3.3,
   Theorem 4.2 (part (1); the equivalence of (i), (v), (vi) in part (2)), Theorem 4.3, Theorem 4.6 ((1) ⇒ (3) ⇒ (2)),
-  Theorem 5.1 (both parts), Lemma 5.3, Lemma 6.2 (the `κ_P` and `κ_m` values), Theorem 6.5 (parts (1), (3), and the
+  Theorem 5.1 (both parts), Lemma 5.3, Theorem 6.1 (part (1); part (2) without the CAT(0) realization), Lemma 6.2
+  (the `κ_P` and `κ_m` values), Theorem 6.5 (parts (1), (3), and the
   `L`, `κ_P`, `κ_m` parts of (2)), Theorem 6.6 (the `L`, `κ_P`, `κ_m` parts), Proposition 6.7 (the `MAXCUT`, `L`,
   `κ_P`, `κ_m` values), Lemma 6.8, and Corollary 6.13 (the `L`, `κ_P`, `κ_m` parts).
 - **Not formalized:** see §4.
@@ -41,6 +42,8 @@ theorems are proved as `PtolCAT0.X : stmt_X`; `PtolCAT0/Main.lean` assembles tho
 | Theorem 4.6, (1) ⇒ (3) ⇒ (2) | l.509 | `stmt_thm_dichotomy_small` | `thm_dichotomy_small` | `DichoGen`, `Dicho2`, `Dicho3`, `Dichotomy`, `Main` |
 | Theorem 5.1 | l.541 | `stmt_thm_bowtie` | `thm_bowtie` | `BowtieSix`, `BowtieReal`, `Bowtie`, `Main` |
 | Lemma 5.3 | l.632 | `stmt_lem_deg2` | `lem_deg2` | `Petersen`, `Pairing`, `Deg2` |
+| Theorem 6.1(1) | l.726 | `stmt_thm_polytabloid_1` | `thm_polytabloid_1` | `Polytabloid`, `PolyMetric`, `Polytabloid1` |
+| Theorem 6.1(2) (`κ_{P,neg}`, `κ_P`, `SDP`, `κ_m`) | l.736 | `stmt_thm_polytabloid_2_P` | `thm_polytabloid_2_P` | `Polytabloid2` |
 | Lemma 6.2 (`κ_P`, `κ_m`) | l.780 | `stmt_lem_kjnk_kkt_P` | `lem_kjnk_kkt_P` | `KJnKAbs`, `KJnKComb`, `KJnK` |
 | Theorem 6.5(1), (3) | l.844 | `stmt_thm_divisibility_1`, `stmt_thm_divisibility_3` | `thm_divisibility_1`, `thm_divisibility_3` | `Divisibility` |
 | Theorem 6.5(2) (`L`, `κ_P`, `κ_m`) | l.848 | `stmt_thm_divisibility_2_LP` | `thm_divisibility_2_LP` | `JohnsonMain` |
@@ -48,6 +51,12 @@ theorems are proved as `PtolCAT0.X : stmt_X`; `PtolCAT0/Main.lean` assembles tho
 | Proposition 6.7 (`MAXCUT`, `L`, `κ_P`, `κ_m`) | l.888 | `stmt_prop_j104_j114` | `prop_j104_j114` | `J104` |
 | Lemma 6.8 | l.902 | `stmt_lem_oddeven` | `lem_oddeven` | `OddEven` |
 | Corollary 6.13 (`L`, `κ_P`, `κ_m`) | l.1041 | `stmt_cor_j94_LP` | `cor_j94_LP` | `Main` |
+
+The `SDP` values of Lemma 6.2, Theorem 6.5(2), Theorem 6.6, Proposition 6.7 and Corollary 6.13 are instances of
+`thm_polytabloid_1`, which gives `SDP(J(n,k)) = (s²/4) C(n, k−1)` for every `1 ≤ k ≤ n/2`. In `Polytabloid.lean`,
+`G₀ ⪰ 0` is proved from the identity `G₀² = c G₀` with `c = (n − k + 1)/(n − 2k + 1)` (from the recursion
+`(j + 1) f(j) + (m − j) f(j + 1) = 0` for `f(j) = (−1)^j / C(m, j)` and `∂G₀ = 0`), instead of the paper's
+Gram decomposition over ordered pair systems.
 
 ## 3. How the certificate of Theorem 3.1(3) is checked
 `PtolCAT0/SixPtBCertData.lean` holds integer data derived from the paper's certificate `c6_sos_cert.json`: the
@@ -77,7 +86,7 @@ encoded as bitmask tables) are proved by `decide` and re-checked by the Lean ker
   `S_AA = S_BB = S_AB/2`.
 - Lemma 4.4, Proposition 4.5, and the implication (2) ⇒ (1) of Theorem 4.6.
 - Theorem 5.2, Theorem 5.4, Theorem 5.5.
-- Theorem 6.1, the `κ` (CAT(0)) value of Lemma 6.2, Theorem 6.3, Proposition 6.4, the `κ_tree`, `κ_Hilb`, `κ_ℍ`,
-  `κ`, `κ_{CAT,neg}`, `SDP` parts of Theorem 6.5(2) and Theorem 6.6, the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ`, `SDP`
-  values of Proposition 6.7, Theorem 6.9, Lemma 6.10, Theorem 6.11, Remark 6.12, the `κ_tree`, `κ_Hilb`, `κ_ℍ`,
-  `κ`, `κ_{P,neg}`, `SDP` parts of Corollary 6.13, and Section 7.
+- The CAT(0) realization and the `κ_{CAT,neg}`, `κ` values in Theorem 6.1(2), the `κ` (CAT(0)) value of Lemma 6.2,
+  Theorem 6.3, Proposition 6.4, the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ`, `κ_{CAT,neg}` parts of Theorem 6.5(2) and Theorem
+  6.6, the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ` values of Proposition 6.7, Theorem 6.9, Lemma 6.10, Theorem 6.11, Remark
+  6.12, the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ`, `κ_{P,neg}` parts of Corollary 6.13, and Section 7.

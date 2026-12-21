@@ -2,7 +2,7 @@ import PtolCAT0.KJnK
 import PtolCAT0.SntKsOmega
 
 /-!
-# Proposition 6.7: `J(10,4)` and `J(11,4)` (`main.tex` l.888–900)
+# Proposition 6.7: `J(10,4)` and `J(11,4)` (`main.tex` l.888–898)
 
 The `(k−1)`-subset cliques `K↓_S = {T : S ⊆ T}` (`|S| = 3`) decompose `J(n,4)` into `t = C(n,3)` cliques of size
 `s = n − 3` (`KJnKComb.decomp`). A map `π` from the vertices to `Fin 3` giving every clique the same profile `m` with

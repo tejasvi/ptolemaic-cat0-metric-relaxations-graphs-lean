@@ -19,6 +19,8 @@ import PtolCAT0.Divisibility
 import PtolCAT0.KJnK
 import PtolCAT0.JohnsonMain
 import PtolCAT0.J104
+import PtolCAT0.Polytabloid1
+import PtolCAT0.Polytabloid2
 
 /-!
 # Assembly of the formalized results

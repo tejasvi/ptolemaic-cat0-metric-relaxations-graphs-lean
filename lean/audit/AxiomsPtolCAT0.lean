@@ -23,6 +23,8 @@ import PtolCAT0
 #print axioms PtolCAT0.lem_deg2
 #print axioms PtolCAT0.thm_divisibility_1
 #print axioms PtolCAT0.thm_divisibility_3
+#print axioms PtolCAT0.thm_polytabloid_1
+#print axioms PtolCAT0.thm_polytabloid_2_P
 #print axioms PtolCAT0.lem_kjnk_kkt_P
 #print axioms PtolCAT0.thm_divisibility_2_LP
 #print axioms PtolCAT0.thm_twoprime_LP
@@ -49,6 +51,8 @@ example : PtolCAT0.stmt_thm_bowtie := PtolCAT0.thm_bowtie
 example : PtolCAT0.stmt_lem_deg2 := PtolCAT0.lem_deg2
 example : PtolCAT0.stmt_thm_divisibility_1 := PtolCAT0.thm_divisibility_1
 example : PtolCAT0.stmt_thm_divisibility_3 := PtolCAT0.thm_divisibility_3
+example : PtolCAT0.stmt_thm_polytabloid_1 := PtolCAT0.thm_polytabloid_1
+example : PtolCAT0.stmt_thm_polytabloid_2_P := PtolCAT0.thm_polytabloid_2_P
 example : PtolCAT0.stmt_lem_kjnk_kkt_P := PtolCAT0.lem_kjnk_kkt_P
 example : PtolCAT0.stmt_thm_divisibility_2_LP := PtolCAT0.thm_divisibility_2_LP
 example : PtolCAT0.stmt_thm_twoprime_LP := PtolCAT0.thm_twoprime_LP
