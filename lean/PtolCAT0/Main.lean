@@ -23,15 +23,17 @@ import PtolCAT0.Polytabloid1
 import PtolCAT0.Polytabloid2
 import PtolCAT0.JN3Small
 import PtolCAT0.JN3Eight
-import PtolCAT0.Jn3
-import PtolCAT0.JN3Cyclic
+import PtolCAT0.Jn3Main
+import PtolCAT0.AllJnK
+import PtolCAT0.Girth4
+import PtolCAT0.ApxMain
 
 /-!
 # Assembly of the formalized results
 
 Theorem 3.1 combines parts (1), (2) (`sixpt_part12`) with part (3) (`sixpt_part3`). The theorems whose proofs take
 Theorem 3.1(3) or the CAT(0) ⇒ Ptolemaic theorem as an argument are instantiated with the proved results here, and
-Theorem 4.3 (all five statements), Corollary 6.13 (`L`, `κ_P`, `κ_m`) and Theorem 6.9(2) are derived.
+Theorem 4.3 (all five statements), Theorem 5.5(1) and Corollary 6.13 (`L`, `κ_P`, `κ_m`) are derived.
 -/
 
 namespace PtolCAT0
@@ -76,7 +78,7 @@ theorem cor_j94_LP : stmt_cor_j94_LP := by
   rw [hc] at h1 h2 h3
   exact ⟨h1, h2, h3⟩
 
-/-- **Theorem 6.9(2)** (`thm:jn3`), from the four balanced-profile constructions. -/
-theorem thm_jn3_main : stmt_thm_jn3_main := thm_jn3_main_of jn3_profile_case3 jn3_profile_case4
+/-- **Theorem 5.5(1)** (`thm:apx`). -/
+theorem thm_apx_1 : stmt_thm_apx_1 := thm_apx_1_of_bowtie thm_bowtie
 
 end PtolCAT0

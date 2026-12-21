@@ -5,12 +5,13 @@ Zenodo 10.5281/zenodo.25464870, concept 10.5281/zenodo.25464869; aiXiv 2612.0784
 the paper's `main.tex`. The Lean project is the folder `lean/`; paths below are relative to `lean/`.
 
 ## 1. Summary
-- **Formalized:** thirty Lean theorems covering eighteen numbered results of the paper, in full or in the parts listed
-  in the table of §2 — Lemma 1.1 (without the real-tree and hyperbolic entries), the CAT(0) ⇒ Ptolemaic theorem
-  [FLS07] used in Lemma 1.1, Theorem 2.2 (the Ptolemaic consequence of part (1), and parts (2), (3)), Theorem 3.1 (all
-  three parts, including the computer-assisted part (3)), Lemma 3.2, Theorem 3.3, Theorem 4.2 (part (1); the
-  equivalence of (i), (v), (vi) in part (2)), Theorem 4.3, Theorem 4.6 ((1) ⇒ (3) ⇒ (2)), Theorem 5.1 (both parts),
-  Lemma 5.3, Theorem 6.1 (part (1); part (2) without the CAT(0) realization), Lemma 6.2 (the `κ_P` and `κ_m` values),
+- **Formalized:** thirty-three Lean theorems covering twenty-one numbered results of the paper, in full or in the
+  parts listed in the table of §2 — Lemma 1.1 (without the real-tree and hyperbolic entries), the CAT(0) ⇒ Ptolemaic
+  theorem [FLS07] used in Lemma 1.1, Theorem 2.2 (the Ptolemaic consequence of part (1), and parts (2), (3)), Theorem
+  3.1 (all three parts, including the computer-assisted part (3)), Lemma 3.2, Theorem 3.3, Theorem 4.2 (part (1); the
+  equivalence of (i), (v), (vi) in part (2)), Theorem 4.3, Lemma 4.4 (`κ_P`, `κ_m`), Theorem 4.6 ((1) ⇒ (3) ⇒ (2)),
+  Theorem 5.1 (both parts), Lemma 5.3, Theorem 5.5(1), Theorem 6.1 (part (1); part (2) without the CAT(0)
+  realization), Lemma 6.2 (the `κ_P` and `κ_m` values), Theorem 6.3 (the "if" direction for `κ_P`, `SDP`, `κ_m`),
   Theorem 6.5 (parts (1), (3), and the `L`, `κ_P`, `κ_m` parts of (2)), Theorem 6.6 (the `L`, `κ_P`, `κ_m` parts),
   Proposition 6.7 (the `MAXCUT`, `L`, `κ_P`, `κ_m` values), Lemma 6.8, Theorem 6.9 (parts (1), (2) without the tree,
   Hilbert, hyperbolic and `κ` entries, and the case `n = 8` of part (3) without them), and Corollary 6.13 (the `L`,
@@ -24,7 +25,7 @@ the paper's `main.tex`. The Lean project is the folder `lean/`; paths below are 
   the exact rational certificate `c6_sos_cert.json` of Theorem 3.1(3) is checked by the Lean kernel (§3).
 
 ## 2. Theorem table
-Definitions and statements `stmt_*` live in `PtolCAT0/Spec.lean`, …, `PtolCAT0/Spec7.lean`, with no proofs. The
+Definitions and statements `stmt_*` live in `PtolCAT0/Spec.lean`, …, `PtolCAT0/Spec11.lean`, with no proofs. The
 theorems are proved as `PtolCAT0.X : stmt_X`; `PtolCAT0/Main.lean` assembles those combining several files.
 
 | Paper item | main.tex | Lean statement | Lean theorem | Files |
@@ -40,19 +41,22 @@ theorems are proved as `PtolCAT0.X : stmt_X`; `PtolCAT0/Main.lean` assembles tho
 | Theorem 4.2(1) | l.408 | `stmt_thm_sntks_1` | `thm_sntks_1` | `SntKs1` |
 | Theorem 4.2(2), (i) ⇔ (v) ⇔ (vi) | l.408 | `stmt_thm_sntks_L` | `thm_sntks_L` | `SntKsOmega`, `SntKsReal`, `SntKsL` |
 | Theorem 4.3 | l.442 | `stmt_thm_s4_conv` (and `stmt_thm_s4_conv_P`) | `thm_s4_conv` (and `thm_s4_conv_P`) | `S4Cut`, `S4Max`, `S4Conv`, `Main` |
+| Lemma 4.4 (`κ_P`, `κ_m`) | l.459 | `stmt_lem_girth4_P` | `lem_girth4_P` | `TwoDist`, `Girth4` |
 | Theorem 4.6, (1) ⇒ (3) ⇒ (2) | l.509 | `stmt_thm_dichotomy_small` | `thm_dichotomy_small` | `DichoGen`, `Dicho2`, `Dicho3`, `Dichotomy`, `Main` |
 | Theorem 5.1 | l.541 | `stmt_thm_bowtie` | `thm_bowtie` | `BowtieSix`, `BowtieReal`, `Bowtie`, `Main` |
 | Lemma 5.3 | l.632 | `stmt_lem_deg2` | `lem_deg2` | `Petersen`, `Pairing`, `Deg2` |
+| Theorem 5.5(1) | l.680 | `stmt_thm_apx_1` | `thm_apx_1` | `ApxGadget`, `ApxStep1`, `ApxStep2`, `Apx`, `ApxMain`, `Main` |
 | Theorem 6.1(1) | l.726 | `stmt_thm_polytabloid_1` | `thm_polytabloid_1` | `Polytabloid`, `PolyMetric`, `Polytabloid1` |
 | Theorem 6.1(2) (`κ_{P,neg}`, `κ_P`, `SDP`, `κ_m`) | l.736 | `stmt_thm_polytabloid_2_P` | `thm_polytabloid_2_P` | `Polytabloid2` |
 | Lemma 6.2 (`κ_P`, `κ_m`) | l.780 | `stmt_lem_kjnk_kkt_P` | `lem_kjnk_kkt_P` | `KJnKAbs`, `KJnKComb`, `KJnK` |
+| Theorem 6.3, "if" (`κ_P`, `SDP`, `κ_m`) | l.815 | `stmt_thm_all_jnk_P` | `thm_all_jnk_P` | `AllJnK` |
 | Theorem 6.5(1), (3) | l.844 | `stmt_thm_divisibility_1`, `stmt_thm_divisibility_3` | `thm_divisibility_1`, `thm_divisibility_3` | `Divisibility` |
 | Theorem 6.5(2) (`L`, `κ_P`, `κ_m`) | l.848 | `stmt_thm_divisibility_2_LP` | `thm_divisibility_2_LP` | `JohnsonMain` |
 | Theorem 6.6 (`L`, `κ_P`, `κ_m`) | l.867 | `stmt_thm_twoprime_LP` | `thm_twoprime_LP` | `JohnsonMain` |
 | Proposition 6.7 (`MAXCUT`, `L`, `κ_P`, `κ_m`) | l.888 | `stmt_prop_j104_j114` | `prop_j104_j114` | `J104` |
 | Lemma 6.8 | l.902 | `stmt_lem_oddeven` | `lem_oddeven` | `OddEven` |
 | Theorem 6.9(1) | l.925 | `stmt_thm_jn3_small` | `thm_jn3_small` | `JN3Small` |
-| Theorem 6.9(2) (`L`, `κ_P`, `SDP`, `κ_m`, `MAXCUT`) | l.926 | `stmt_thm_jn3_main` | `thm_jn3_main` | `Jn3Asm`, `Jn3Case1`, `Jn3Case2`, `JN3Gap`, `JN3Iso`, `JN3Cyclic`, `Jn3`, `Main` |
+| Theorem 6.9(2) (`L`, `κ_P`, `SDP`, `κ_m`, `MAXCUT`) | l.926 | `stmt_thm_jn3_main` | `thm_jn3_main` | `Jn3Asm`, `Jn3Case1`, `Jn3Case2`, `JN3Gap`, `JN3Iso`, `JN3Cyclic`, `Jn3`, `Jn3Main` |
 | Theorem 6.9(3), `n = 8` (`L`, `κ_P`, `SDP`, `κ_m`) | l.934 | `stmt_thm_jn3_eight` | `thm_jn3_eight` | `JN3Eight` |
 | Corollary 6.13 (`L`, `κ_P`, `κ_m`) | l.1041 | `stmt_cor_j94_LP` | `cor_j94_LP` | `Main` |
 
@@ -88,10 +92,11 @@ encoded as bitmask tables) are proved by `decide` and re-checked by the Lean ker
 - In Theorem 3.1, the asymptotic remarks of part (2) (the ratio `1/2` with its sharpness family and the ratio `1`
   when `c₃ = Ω(S_AB)`), the remark on the endpoints of the equality family, and the consequence `P_min = 0` when
   `S_AA = S_BB = S_AB/2`.
-- Lemma 4.4, Proposition 4.5, and the implication (2) ⇒ (1) of Theorem 4.6.
-- Theorem 5.2, Theorem 5.4, Theorem 5.5.
-- The CAT(0) realization and the `κ_{CAT,neg}`, `κ` values in Theorem 6.1(2), the `κ` (CAT(0)) value of Lemma 6.2,
-  Theorem 6.3, Proposition 6.4, the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ`, `κ_{CAT,neg}` parts of Theorem 6.5(2) and Theorem
-  6.6, the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ` values of Proposition 6.7, the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ`, `κ_{CAT,neg}`
-  entries and the case `n = 7` of Theorem 6.9, Lemma 6.10, Theorem 6.11, Remark 6.12, the `κ_tree`, `κ_Hilb`, `κ_ℍ`,
-  `κ`, `κ_{P,neg}` parts of Corollary 6.13, and Section 7.
+- The CAT(0) realization and the `κ` value in Lemma 4.4, Proposition 4.5, and the implication (2) ⇒ (1) of
+  Theorem 4.6.
+- Theorem 5.2, Theorem 5.4, Theorem 5.5(2) (APX-hardness, which rests on [Hastad01, Theorem 6.5]).
+- The CAT(0) realization and the `κ_{CAT,neg}`, `κ` values in Theorem 6.1(2), the `κ` (CAT(0)) value of Lemma 6.2, the
+  `κ` value and the "only if" direction of Theorem 6.3, Proposition 6.4, the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ`,
+  `κ_{CAT,neg}` parts of Theorem 6.5(2) and Theorem 6.6, the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ` values of Proposition 6.7,
+  the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ`, `κ_{CAT,neg}` entries and the case `n = 7` of Theorem 6.9, Lemma 6.10, Theorem
+  6.11, Remark 6.12, the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ`, `κ_{P,neg}` parts of Corollary 6.13, and Section 7.

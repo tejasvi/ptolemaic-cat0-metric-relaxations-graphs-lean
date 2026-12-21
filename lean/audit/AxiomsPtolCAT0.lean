@@ -20,6 +20,7 @@ import PtolCAT0
 #print axioms PtolCAT0.thm_s4_conv
 #print axioms PtolCAT0.thm_dichotomy_small
 #print axioms PtolCAT0.thm_bowtie
+#print axioms PtolCAT0.thm_apx_1
 #print axioms PtolCAT0.lem_deg2
 #print axioms PtolCAT0.thm_divisibility_1
 #print axioms PtolCAT0.thm_divisibility_3
@@ -34,6 +35,8 @@ import PtolCAT0
 #print axioms PtolCAT0.thm_jn3_small
 #print axioms PtolCAT0.thm_jn3_main
 #print axioms PtolCAT0.thm_jn3_eight
+#print axioms PtolCAT0.thm_all_jnk_P
+#print axioms PtolCAT0.lem_girth4_P
 
 example : PtolCAT0.stmt_lem_hierarchy_core := PtolCAT0.lem_hierarchy_core
 example : PtolCAT0.stmt_lem_hierarchy_cat := PtolCAT0.lem_hierarchy_cat
@@ -51,6 +54,7 @@ example : PtolCAT0.stmt_thm_s4_conv_P := PtolCAT0.thm_s4_conv_P
 example : PtolCAT0.stmt_thm_s4_conv := PtolCAT0.thm_s4_conv
 example : PtolCAT0.stmt_thm_dichotomy_small := PtolCAT0.thm_dichotomy_small
 example : PtolCAT0.stmt_thm_bowtie := PtolCAT0.thm_bowtie
+example : PtolCAT0.stmt_thm_apx_1 := PtolCAT0.thm_apx_1
 example : PtolCAT0.stmt_lem_deg2 := PtolCAT0.lem_deg2
 example : PtolCAT0.stmt_thm_divisibility_1 := PtolCAT0.thm_divisibility_1
 example : PtolCAT0.stmt_thm_divisibility_3 := PtolCAT0.thm_divisibility_3
@@ -65,3 +69,5 @@ example : PtolCAT0.stmt_lem_oddeven := PtolCAT0.lem_oddeven
 example : PtolCAT0.stmt_thm_jn3_small := PtolCAT0.thm_jn3_small
 example : PtolCAT0.stmt_thm_jn3_main := PtolCAT0.thm_jn3_main
 example : PtolCAT0.stmt_thm_jn3_eight := PtolCAT0.thm_jn3_eight
+example : PtolCAT0.stmt_thm_all_jnk_P := PtolCAT0.thm_all_jnk_P
+example : PtolCAT0.stmt_lem_girth4_P := PtolCAT0.lem_girth4_P
