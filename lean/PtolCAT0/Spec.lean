@@ -172,8 +172,9 @@ Ptolemaic pseudometric; and `P_min ≤ (3 + 2√2)(S_AB − S_AA − S_BB) + |S_
 `≤ (204/35)(S_AB − S_AA − S_BB) + (36/25)|S_AA − S_BB|`, the last inequality strict when
 `(S_AB − S_AA − S_BB) + |S_AA − S_BB| > 0`.
 The remarks of parts (2) and (3) (the sharpness family for the ratio `1/2`, the case `c₃ = Ω(S_AB)`, the endpoints
-`t = 1, √2` of the equality family, and the consequence `P_min = 0` when `S_AA = S_BB = S_AB/2`) are stated in
-`Spec13.lean` and `Spec14.lean`. -/
+`t = 1, √2` of the equality family, the consequence `P_min = 0` when `S_AA = S_BB = S_AB/2`, and the asymptotic
+bound `(S_AB − S_AA − S_BB)/P_min ≥ 1/2 − O(P_min/S_AB)`) are stated in `Spec13.lean`, `Spec14.lean` and
+`Spec15.lean`. -/
 def stmt_thm_sixpt : Prop :=
   (∀ d : Six → Six → ℝ, IsPseudometric d → IsPtolemaic d → (∀ p, Pperm d 1 ≤ Pperm d p) →
     (SAB d - SAA d - SBB d) + ∑ k, (Real.sqrt (uk d k) - Real.sqrt (vk d k)) ^ 2 ≥

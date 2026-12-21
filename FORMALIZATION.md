@@ -5,10 +5,10 @@ Zenodo 10.5281/zenodo.25464870, concept 10.5281/zenodo.25464869; aiXiv 2612.0784
 the paper's `main.tex`. The Lean project is the folder `lean/`; paths below are relative to `lean/`.
 
 ## 1. Summary
-- **Formalized:** forty Lean theorems covering twenty-two numbered results of the paper, in full or in the parts listed
-  in the table of §2 — Lemma 1.1 (without the real-tree and hyperbolic entries), the CAT(0) ⇒ Ptolemaic theorem [FLS07]
-  used in Lemma 1.1, Theorem 2.2 (the Ptolemaic consequence of part (1), and parts (2), (3)), Theorem 3.1 (all three
-  parts, including the computer-assisted part (3), and its remarks except the asymptotic `1/2` bound of §4), Lemma 3.2,
+- **Formalized:** forty-two Lean theorems covering twenty-two numbered results of the paper, in full or in the parts
+  listed in the table of §2 — Lemma 1.1 (without the real-tree and hyperbolic entries), the CAT(0) ⇒ Ptolemaic theorem
+  [FLS07] used in Lemma 1.1, Theorem 2.2 (the Ptolemaic consequence of part (1), and parts (2), (3)), Theorem 3.1 (all
+  three parts, including the computer-assisted part (3), and all its remarks), Lemma 3.2,
   Theorem 3.3, Theorem 4.2 (part (1); the equivalence of (i), (v), (vi) in part (2)), Theorem 4.3, Lemma 4.4 (`κ_P`,
   `κ_m`), Proposition 4.5(1) (`L`, `κ_P`, `κ_m`), Theorem 4.6 ((1) ⇒ (3) ⇒ (2), and the failure of (3) for
   `s ∈ {5, 6}`), Theorem 5.1 (both parts), Lemma 5.3, Theorem 5.5(1), Theorem 6.1 (part (1); part (2) without the CAT(0)
@@ -37,6 +37,8 @@ theorems are proved as `PtolCAT0.X : stmt_X`; `PtolCAT0/Main.lean` assembles tho
 | Theorem 2.2(2) | l.163 | `stmt_thm_sqrt2_sharp`, `stmt_thm_sqrt2_sharp_cat` | `thm_sqrt2_sharp`, `thm_sqrt2_sharp_cat` | `Sqrt2`, `Main` |
 | Theorem 2.2(3) | l.164 | `stmt_thm_sqrt2_contrast` | `thm_sqrt2_contrast` | `Schoenberg`, `Contrast` |
 | Theorem 3.1 (1)–(3) | l.208 | `stmt_thm_sixpt` | `thm_sixpt` | `SixPtA` ((1), (2)), `SixPtB*` ((3)), `Main` |
+| Theorem 3.1(2), the asymptotic bound `(S_AB − S_AA − S_BB)/P_min ≥ 1/2 − O(P_min/S_AB)`: explicit uniform form (`P_max ≤ (1/2 + δ) S_AB` gives the constant `4/(1 − 2δ)`) | l.227 | `stmt_thm_sixpt_asym` | `thm_sixpt_asym` | `SixPtAsym` |
+| Theorem 3.1(2), the asymptotic bound in the limit form of the paper (`P_min/S_AB → 0`, `P_max ≤ (1/2 + o(1)) S_AB`) | l.227 | `stmt_thm_sixpt_asym_lim` | `thm_sixpt_asym_lim` | `SixPtAsym` |
 | Theorem 3.1(2), sharpness of the ratio `1/2` | l.227 | `stmt_thm_sixpt_half` | `thm_sixpt_half` | `SixPtR`, `SixPtHalf`, `Main` |
 | Theorem 3.1(2), the case `c₃ = Ω(S_AB)` (explicit form) | l.227 | `stmt_thm_sixpt_c3` | `thm_sixpt_c3` | `SixPtR`, `Main` |
 | Theorem 3.1(2), sharpness of the `c₃` bound on a rotated equilateral triangle | l.227 | `stmt_thm_sixpt_rot` | `thm_sixpt_rot` | `SixPtRot`, `Main` |
@@ -97,8 +99,6 @@ encoded as bitmask tables) are proved by `decide` and re-checked by the Lean ker
 - Proposition 2.1 and the isometric CAT(0) embedding of Theorem 2.2(1) (CAT(0) cubical complexes via Gromov's link
   condition).
 - The real-tree and hyperbolic entries `κ_tree`, `κ_ℍ` of Lemma 1.1; Lemma 4.1; items (ii)–(iv) of Theorem 4.2(2).
-- In Theorem 3.1(2), the asymptotic bound `(S_AB − S_AA − S_BB)/P_min ≥ 1/2 − O(P_min/S_AB)` as `P_min/S_AB → 0` with
-  `P_max ≤ (1/2 + o(1)) S_AB` (its source, the `c₂` bound, and its sharpness family are formalized).
 - The CAT(0) realization and the `κ` value in Lemma 4.4, Proposition 4.5(2), the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ` values
   in Proposition 4.5(1), the implication (2) ⇒ (1) of Theorem 4.6 (which needs the `κ` values), and (3) ⇒ (1) for `s ≥
   7`.

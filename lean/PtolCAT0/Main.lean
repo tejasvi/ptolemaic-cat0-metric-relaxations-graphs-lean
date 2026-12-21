@@ -31,6 +31,7 @@ import PtolCAT0.X5Main
 import PtolCAT0.SixPtR
 import PtolCAT0.SixPtHalf
 import PtolCAT0.SixPtRot
+import PtolCAT0.SixPtAsym
 
 /-!
 # Assembly of the formalized results
