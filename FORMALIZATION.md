@@ -5,15 +5,16 @@ Zenodo 10.5281/zenodo.25464870, concept 10.5281/zenodo.25464869; aiXiv 2612.0784
 the paper's `main.tex`. The Lean project is the folder `lean/`; paths below are relative to `lean/`.
 
 ## 1. Summary
-- **Formalized:** twenty-seven Lean theorems covering seventeen numbered results of the paper, in full or in the
-  parts listed in the table of §2 — Lemma 1.1 (without the real-tree and hyperbolic entries),
-  the CAT(0) ⇒ Ptolemaic theorem [FLS07] used in Lemma 1.1, Theorem 2.2 (the Ptolemaic consequence of part (1), and
-  parts (2), (3)), Theorem 3.1 (all three parts, including the computer-assisted part (3)), Lemma 3.2, Theorem 3.3,
-  Theorem 4.2 (part (1); the equivalence of (i), (v), (vi) in part (2)), Theorem 4.3, Theorem 4.6 ((1) ⇒ (3) ⇒ (2)),
-  Theorem 5.1 (both parts), Lemma 5.3, Theorem 6.1 (part (1); part (2) without the CAT(0) realization), Lemma 6.2
-  (the `κ_P` and `κ_m` values), Theorem 6.5 (parts (1), (3), and the
-  `L`, `κ_P`, `κ_m` parts of (2)), Theorem 6.6 (the `L`, `κ_P`, `κ_m` parts), Proposition 6.7 (the `MAXCUT`, `L`,
-  `κ_P`, `κ_m` values), Lemma 6.8, and Corollary 6.13 (the `L`, `κ_P`, `κ_m` parts).
+- **Formalized:** thirty Lean theorems covering eighteen numbered results of the paper, in full or in the parts listed
+  in the table of §2 — Lemma 1.1 (without the real-tree and hyperbolic entries), the CAT(0) ⇒ Ptolemaic theorem
+  [FLS07] used in Lemma 1.1, Theorem 2.2 (the Ptolemaic consequence of part (1), and parts (2), (3)), Theorem 3.1 (all
+  three parts, including the computer-assisted part (3)), Lemma 3.2, Theorem 3.3, Theorem 4.2 (part (1); the
+  equivalence of (i), (v), (vi) in part (2)), Theorem 4.3, Theorem 4.6 ((1) ⇒ (3) ⇒ (2)), Theorem 5.1 (both parts),
+  Lemma 5.3, Theorem 6.1 (part (1); part (2) without the CAT(0) realization), Lemma 6.2 (the `κ_P` and `κ_m` values),
+  Theorem 6.5 (parts (1), (3), and the `L`, `κ_P`, `κ_m` parts of (2)), Theorem 6.6 (the `L`, `κ_P`, `κ_m` parts),
+  Proposition 6.7 (the `MAXCUT`, `L`, `κ_P`, `κ_m` values), Lemma 6.8, Theorem 6.9 (parts (1), (2) without the tree,
+  Hilbert, hyperbolic and `κ` entries, and the case `n = 8` of part (3) without them), and Corollary 6.13 (the `L`,
+  `κ_P`, `κ_m` parts).
 - **Not formalized:** see §4.
 - **Axioms.** Every theorem depends only on `propext`, `Classical.choice`, and `Quot.sound`
   (`audit/AxiomsPtolCAT0.lean`). There is no `sorry`, no `axiom`, and no `native_decide`.
@@ -50,6 +51,9 @@ theorems are proved as `PtolCAT0.X : stmt_X`; `PtolCAT0/Main.lean` assembles tho
 | Theorem 6.6 (`L`, `κ_P`, `κ_m`) | l.867 | `stmt_thm_twoprime_LP` | `thm_twoprime_LP` | `JohnsonMain` |
 | Proposition 6.7 (`MAXCUT`, `L`, `κ_P`, `κ_m`) | l.888 | `stmt_prop_j104_j114` | `prop_j104_j114` | `J104` |
 | Lemma 6.8 | l.902 | `stmt_lem_oddeven` | `lem_oddeven` | `OddEven` |
+| Theorem 6.9(1) | l.925 | `stmt_thm_jn3_small` | `thm_jn3_small` | `JN3Small` |
+| Theorem 6.9(2) (`L`, `κ_P`, `SDP`, `κ_m`, `MAXCUT`) | l.926 | `stmt_thm_jn3_main` | `thm_jn3_main` | `Jn3Asm`, `Jn3Case1`, `Jn3Case2`, `JN3Gap`, `JN3Iso`, `JN3Cyclic`, `Jn3`, `Main` |
+| Theorem 6.9(3), `n = 8` (`L`, `κ_P`, `SDP`, `κ_m`) | l.934 | `stmt_thm_jn3_eight` | `thm_jn3_eight` | `JN3Eight` |
 | Corollary 6.13 (`L`, `κ_P`, `κ_m`) | l.1041 | `stmt_cor_j94_LP` | `cor_j94_LP` | `Main` |
 
 The `SDP` values of Lemma 6.2, Theorem 6.5(2), Theorem 6.6, Proposition 6.7 and Corollary 6.13 are instances of
@@ -88,5 +92,6 @@ encoded as bitmask tables) are proved by `decide` and re-checked by the Lean ker
 - Theorem 5.2, Theorem 5.4, Theorem 5.5.
 - The CAT(0) realization and the `κ_{CAT,neg}`, `κ` values in Theorem 6.1(2), the `κ` (CAT(0)) value of Lemma 6.2,
   Theorem 6.3, Proposition 6.4, the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ`, `κ_{CAT,neg}` parts of Theorem 6.5(2) and Theorem
-  6.6, the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ` values of Proposition 6.7, Theorem 6.9, Lemma 6.10, Theorem 6.11, Remark
-  6.12, the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ`, `κ_{P,neg}` parts of Corollary 6.13, and Section 7.
+  6.6, the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ` values of Proposition 6.7, the `κ_tree`, `κ_Hilb`, `κ_ℍ`, `κ`, `κ_{CAT,neg}`
+  entries and the case `n = 7` of Theorem 6.9, Lemma 6.10, Theorem 6.11, Remark 6.12, the `κ_tree`, `κ_Hilb`, `κ_ℍ`,
+  `κ`, `κ_{P,neg}` parts of Corollary 6.13, and Section 7.

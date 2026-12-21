@@ -31,6 +31,9 @@ import PtolCAT0
 #print axioms PtolCAT0.prop_j104_j114
 #print axioms PtolCAT0.cor_j94_LP
 #print axioms PtolCAT0.lem_oddeven
+#print axioms PtolCAT0.thm_jn3_small
+#print axioms PtolCAT0.thm_jn3_main
+#print axioms PtolCAT0.thm_jn3_eight
 
 example : PtolCAT0.stmt_lem_hierarchy_core := PtolCAT0.lem_hierarchy_core
 example : PtolCAT0.stmt_lem_hierarchy_cat := PtolCAT0.lem_hierarchy_cat
@@ -59,3 +62,6 @@ example : PtolCAT0.stmt_thm_twoprime_LP := PtolCAT0.thm_twoprime_LP
 example : PtolCAT0.stmt_prop_j104_j114 := PtolCAT0.prop_j104_j114
 example : PtolCAT0.stmt_cor_j94_LP := PtolCAT0.cor_j94_LP
 example : PtolCAT0.stmt_lem_oddeven := PtolCAT0.lem_oddeven
+example : PtolCAT0.stmt_thm_jn3_small := PtolCAT0.thm_jn3_small
+example : PtolCAT0.stmt_thm_jn3_main := PtolCAT0.thm_jn3_main
+example : PtolCAT0.stmt_thm_jn3_eight := PtolCAT0.thm_jn3_eight

@@ -2,9 +2,9 @@
 
 **License:** Apache-2.0 (see `LICENSE`).
 
-This folder contains a Lean 4 formalization of seventeen numbered results of the paper above (Tejasvi Singh Tomar,
+This folder contains a Lean 4 formalization of eighteen numbered results of the paper above (Tejasvi Singh Tomar,
 2026; Zenodo 10.5281/zenodo.25464870, concept 10.5281/zenodo.25464869; aiXiv 2612.07842), in full or in the parts
-listed below, together with the theorem that CAT(0) spaces are Ptolemaic [FLS07] used in Lemma 1.1 (twenty-seven
+listed below, together with the theorem that CAT(0) spaces are Ptolemaic [FLS07] used in Lemma 1.1 (thirty
 Lean theorems in total). Every proof uses **no extra axiom**, no `sorry`, no `axiom`, and no `native_decide` — depending
 only on `propext`, `Classical.choice`, and `Quot.sound` — and no theorem takes an external named premise. An integer
 rescaling of the exact rational certificate of Theorem 3.1(3) (`c6_sos_cert.json` of the paper package) is checked
@@ -34,17 +34,20 @@ by the Lean kernel. The formalized results are:
   (divisibility obstructions: parts (1) and (3), and `L(J(n,k)) < (s²/4) C(n, k−1) = κ_P = κ_m` in part (2)),
   Theorem 6.6 (`L < (p²q²/4) C(pq+p−1, p−1) = κ_P = κ_m` on `J(pq+p−1, p)` for primes `q < p`), Proposition 6.7
   (`L = κ_P = κ_m = 1470` on `J(10,4)` and `MAXCUT = L = κ_P = κ_m = 2640` on `J(11,4)`), Lemma 6.8 (odd–even
-  difference decomposition, every `m ≥ 3`), Corollary 6.13 (`L(J(9,4)) < 756 = κ_P = κ_m`).
+  difference decomposition, every `m ≥ 3`), Theorem 6.9 (classification of `J(n,3)`: `MAXCUT = L = κ_P = SDP = κ_m`
+  on `J(4,3)` and `J(5,3)`; `L = κ_P = SDP = κ_m = B(n)` for `n ∈ {6} ∪ {n ≥ 9}` by four explicit balanced-profile
+  constructions, with `MAXCUT = B(n)` for `n ≡ 2 (mod 4)` and `MAXCUT < B(n)` for `n ≡ 0 (mod 4)`, `n ≥ 12`; and
+  `L(J(8,3)) < 252 = κ_P = SDP = κ_m`), Corollary 6.13 (`L(J(9,4)) < 756 = κ_P = κ_m`).
 
 Not formalized are, in particular, Proposition 2.1 and the CAT(0) embedding of Theorem 2.2(1) (cubical complexes),
 Lemma 4.1 and the real-tree, Hilbert and hyperbolic items of Theorem 4.2(2), Lemma 4.4, Proposition 4.5, the
-implication (2) ⇒ (1) of Theorem 4.6, Theorems 5.2, 5.4, 5.5, 6.3, 6.9, 6.11, Proposition 6.4, Lemma 6.10, the
+implication (2) ⇒ (1) of Theorem 4.6, Theorems 5.2, 5.4, 5.5, 6.3, 6.11, Proposition 6.4, Lemma 6.10, the
 CAT(0) parts of the Section 6 results and their other omitted invariants, and Section 7. The full inventory is
 **`FORMALIZATION.md`**.
 
 ## Layout
 - `lean/PtolCAT0/Spec.lean`, `Spec2.lean`, `Spec3.lean`, `Spec4.lean`, `Spec5.lean`, `Spec6.lean`, `Spec7.lean`,
-  `Spec8.lean`: definitions and the statements `stmt_*` (no proofs).
+  `Spec8.lean`, `Spec9.lean`: definitions and the statements `stmt_*` (no proofs).
 - `lean/PtolCAT0/Capacity.lean`, `CapQuad.lean`, `NegType.lean`, `Tripod.lean`, `TripodL.lean`, `SDPBound.lean`,
   `Hierarchy.lean`, `CatComparison.lean`, `CatPtol.lean`, `HierCat.lean`: Section 1 (Lemma 1.1, CAT(0) ⇒ Ptolemaic).
 - `lean/PtolCAT0/Sqrt2Ptol.lean`, `Sqrt2.lean`, `Schoenberg.lean`, `Contrast.lean`: Section 2 (Theorem 2.2).
@@ -59,8 +62,10 @@ CAT(0) parts of the Section 6 results and their other omitted invariants, and Se
 - `lean/PtolCAT0/Polytabloid.lean`, `PolyMetric.lean`, `Polytabloid1.lean`, `Polytabloid2.lean`: Theorem 6.1.
   `KJnKAbs.lean`, `KJnKComb.lean`, `KJnK.lean`: Lemma 6.2. `Divisibility.lean`, `JohnsonMain.lean`:
   Theorems 6.5, 6.6. `J104.lean`: Proposition 6.7. `OddEven.lean`: Lemma 6.8.
-- `lean/PtolCAT0/Main.lean` (imported by root `lean/PtolCAT0.lean`): assembles all twenty-seven theorems.
-- `lean/audit/AxiomsPtolCAT0.lean`: `#print axioms` and identity `example` checks for all twenty-seven theorems.
+  `JN3Small.lean`, `Jn3Asm.lean`, `Jn3Case1.lean`, `Jn3Case2.lean`, `JN3Gap.lean`, `JN3Iso.lean`, `JN3Cyclic.lean`,
+  `Jn3.lean`, `JN3Eight.lean`: Theorem 6.9.
+- `lean/PtolCAT0/Main.lean` (imported by root `lean/PtolCAT0.lean`): assembles all thirty theorems.
+- `lean/audit/AxiomsPtolCAT0.lean`: `#print axioms` and identity `example` checks for all thirty theorems.
 
 ## Build and verify
 - Toolchain: Lean 4 v4.35.0 and Mathlib v4.35.0 (`lean/lean-toolchain`, `lean/lake-manifest.json`).
