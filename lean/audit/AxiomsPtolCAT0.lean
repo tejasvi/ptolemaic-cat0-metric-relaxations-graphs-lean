@@ -46,6 +46,33 @@ import PtolCAT0
 #print axioms PtolCAT0.thm_sixpt_rot
 #print axioms PtolCAT0.thm_sixpt_asym
 #print axioms PtolCAT0.thm_sixpt_asym_lim
+#print axioms PtolCAT0.thm_dichotomy_fail_ge7
+#print axioms PtolCAT0.thm_dichotomy_13
+#print axioms PtolCAT0.thm_min_t7_2
+#print axioms PtolCAT0.thm_min_t7_2_asymp
+#print axioms PtolCAT0.thm_uniform_witness
+#print axioms PtolCAT0.prop_counterex_ge7_P
+#print axioms PtolCAT0.lem_snt_hilb
+#print axioms PtolCAT0.thm_sntks_hilb
+#print axioms PtolCAT0.prop_counterex5_hilb
+#print axioms PtolCAT0.prop_counterex_ge7_hilb
+#print axioms PtolCAT0.thm_divisibility_2_hilb
+#print axioms PtolCAT0.thm_twoprime_hilb
+#print axioms PtolCAT0.prop_j104_j114_hilb
+#print axioms PtolCAT0.thm_jn3_main_hilb
+#print axioms PtolCAT0.thm_jn3_eight_hilb
+#print axioms PtolCAT0.cor_j94_hilb
+#print axioms PtolCAT0.thm_uniform_main
+#print axioms PtolCAT0.thm_uniform_packing
+#print axioms PtolCAT0.lem_lk6_quant
+#print axioms PtolCAT0.j73_sts
+#print axioms PtolCAT0.thm_j73_gap
+#print axioms PtolCAT0.rem_jk4
+#print axioms PtolCAT0.thm_all_jnk_onlyif
+#print axioms PtolCAT0.thm_all_jnk_iff_P
+#print axioms PtolCAT0.thm_jn3_seven
+#print axioms PtolCAT0.thm_apx_2
+#print axioms PtolCAT0.cor_j94_Pneg
 
 example : PtolCAT0.stmt_lem_hierarchy_core := PtolCAT0.lem_hierarchy_core
 example : PtolCAT0.stmt_lem_hierarchy_cat := PtolCAT0.lem_hierarchy_cat
@@ -89,3 +116,30 @@ example : PtolCAT0.stmt_thm_sixpt_pmin0 := PtolCAT0.thm_sixpt_pmin0
 example : PtolCAT0.stmt_thm_sixpt_rot := PtolCAT0.thm_sixpt_rot
 example : PtolCAT0.stmt_thm_sixpt_asym := PtolCAT0.thm_sixpt_asym
 example : PtolCAT0.stmt_thm_sixpt_asym_lim := PtolCAT0.thm_sixpt_asym_lim
+example : PtolCAT0.stmt_thm_dichotomy_fail_ge7 := PtolCAT0.thm_dichotomy_fail_ge7
+example : PtolCAT0.stmt_thm_dichotomy_13 := PtolCAT0.thm_dichotomy_13
+example : PtolCAT0.stmt_thm_min_t7_2 := PtolCAT0.thm_min_t7_2
+example : PtolCAT0.stmt_thm_min_t7_2_asymp := PtolCAT0.thm_min_t7_2_asymp
+example : PtolCAT0.stmt_thm_uniform_witness := PtolCAT0.thm_uniform_witness
+example : PtolCAT0.stmt_prop_counterex_ge7_P := PtolCAT0.prop_counterex_ge7_P
+example : PtolCAT0.stmt_lem_snt_hilb := PtolCAT0.lem_snt_hilb
+example : PtolCAT0.stmt_thm_sntks_hilb := PtolCAT0.thm_sntks_hilb
+example : PtolCAT0.stmt_prop_counterex5_hilb := PtolCAT0.prop_counterex5_hilb
+example : PtolCAT0.stmt_prop_counterex_ge7_hilb := PtolCAT0.prop_counterex_ge7_hilb
+example : PtolCAT0.stmt_thm_divisibility_2_hilb := PtolCAT0.thm_divisibility_2_hilb
+example : PtolCAT0.stmt_thm_twoprime_hilb := PtolCAT0.thm_twoprime_hilb
+example : PtolCAT0.stmt_prop_j104_j114_hilb := PtolCAT0.prop_j104_j114_hilb
+example : PtolCAT0.stmt_thm_jn3_main_hilb := PtolCAT0.thm_jn3_main_hilb
+example : PtolCAT0.stmt_thm_jn3_eight_hilb := PtolCAT0.thm_jn3_eight_hilb
+example : PtolCAT0.stmt_cor_j94_hilb := PtolCAT0.cor_j94_hilb
+example : PtolCAT0.stmt_thm_uniform_main := PtolCAT0.thm_uniform_main
+example : PtolCAT0.stmt_thm_uniform_packing := PtolCAT0.thm_uniform_packing
+example : PtolCAT0.stmt_lem_lk6_quant := PtolCAT0.lem_lk6_quant
+example : PtolCAT0.stmt_j73_sts := PtolCAT0.j73_sts
+example : PtolCAT0.stmt_thm_j73_gap := PtolCAT0.thm_j73_gap
+example : PtolCAT0.stmt_rem_jk4 := PtolCAT0.rem_jk4
+example : PtolCAT0.stmt_thm_all_jnk_onlyif := PtolCAT0.thm_all_jnk_onlyif
+example : PtolCAT0.stmt_thm_all_jnk_iff_P := PtolCAT0.thm_all_jnk_iff_P
+example : PtolCAT0.stmt_thm_jn3_seven := PtolCAT0.thm_jn3_seven
+example : PtolCAT0.stmt_thm_apx_2 := PtolCAT0.thm_apx_2
+example : PtolCAT0.stmt_cor_j94_Pneg := PtolCAT0.cor_j94_Pneg
